@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Services | TRS GmbH</title>
+    <link rel="stylesheet" href="assets/style.css">
+  </head>
+  <body>
+    <div class="topline">
+      <span>✦ <strong>Reliable delivery solutions</strong> · Germany</span>
+      <span>Courier opportunities · Business support</span>
+    </div>
+    <div class="language-panel">
+      <span>🌐 Language</span>
+      <div id="google_translate_element"></div>
+    </div>
+    <header class="nav">
+      <a class="brand" href="index.html"><span class="brandmark">➤</span><span>TRS <em>GmbH</em><small>DELIVERY SOLUTIONS</small></span></a>
+      <button class="hamb" aria-label="Open navigation">☰</button>
+      <nav class="links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="apply.html">Become a Courier</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a class="navcta" href="apply.html">Apply now ↗</a>
+    </header>
+    <section class="subhero">
+      <div class="kicker">OUR SERVICES</div>
+      <h1>Delivery <span class="gold">solutions.</span></h1>
+      <p>Flexible delivery options for customers, businesses and courier partners.</p>
+    </section>
+    <section class="section">
+      <div class="cards">
+        <article class="card">
+          <div class="icon">🚀</div>
+          <h3>Express delivery</h3>
+          <p>Options for time-sensitive parcel deliveries.</p>
+        </article>
+        <article class="card">
+          <div class="icon">◷</div>
+          <h3>Scheduled delivery</h3>
+          <p>Delivery arranged for a planned time window.</p>
+        </article>
+        <article class="card">
+          <div class="icon">▣</div>
+          <h3>Local delivery</h3>
+          <p>Local delivery solutions for nearby destinations.</p>
+        </article>
+        <article class="card">
+          <div class="icon">▥</div>
+          <h3>Business logistics</h3>
+          <p>Delivery support for business customers.</p>
+        </article>
+        <article class="card">
+          <div class="icon">⌖</div>
+          <h3>Last-mile delivery</h3>
+          <p>Connecting parcels with their final destination.</p>
+        </article>
+        <article class="card">
+          <div class="icon">♙</div>
+          <h3>Courier opportunities</h3>
+          <p>Learn more about joining a delivery network.</p>
+        </article>
+      </div>
+    </section>
+    <section class="section dark">
+      <div class="inner">
+        <h2 class="title">Interested in working with us?</h2>
+        <p class="intro" style="color:#c1cfdd">Complete the form to get your enquiry started.</p>
+        <a class="btn" href="apply.html">Become a courier ↗</a>
+      </div>
+    </section>
+    <footer class="footer">
+      <div class="footergrid">
+        <div>
+          <a class="brand" href="index.html"><span class="brandmark">➤</span><span>TRS <em>GmbH</em><small>DELIVERY SOLUTIONS</small></span></a>
+          <p>Delivery solutions built around reliability, clear communication and people.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <a href="about.html">About</a>
+          <a href="services.html">Services</a>
+          <a href="apply.html">Courier opportunities</a>
+        </div>
+        <div>
+          <h4>Help</h4>
+          <a href="faq.html">Frequently asked questions</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div>
+          <h4>Connect</h4>
+          <a href="contact.html">Contact our team</a>
+          <a href="apply.html">Join our network</a>
+        </div>
+      </div>
+      <div class="end">
+        <span>© 2026 TRS GmbH · Delivery Solutions</span>
+        <span>Reliable · Flexible · Forward</span>
+      </div>
+    </footer>
+    <script>
+      const hb = document.querySelector('.hamb'),
+            ln = document.querySelector('.links');
+      if (hb && ln) hb.onclick = () => ln.classList.toggle('open');
+
+      const obs = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('show');
+          obs.unobserve(e.target);
+        }
+      }), { threshold: .12 });
+      document.querySelectorAll('.reveal').forEach(x => obs.observe(x));
+
+      function sendForm(id, subject) {
+        const f = document.getElementById(id);
+        if (!f) return;
+        f.addEventListener('submit', e => {
+          e.preventDefault();
+          if (!f.reportValidity()) return;
+          const btn = f.querySelector('button.btn');
+          let box = f.querySelector('.form-status');
+          if (!box) {
+            box = document.createElement('div');
+            box.className = 'form-status';
+            box.setAttribute('role', 'status');
+            box.style.cssText = 'margin-top:14px;padding:12px 14px;border-radius:12px;font-size:14px;display:none';
+            f.appendChild(box);
+          }
+          const showStatus = ok => {
+            box.style.display = 'block';
+            box.style.background = ok ? '#e8f7ee' : '#fdecec';
+            box.style.color = ok ? '#14633a' : '#9b1c1c';
+            box.textContent = ok
+              ? 'Success! Your message has been sent to the TRS GmbH team. We will get back to you soon.'
+              : 'Failed. Your message could not be sent. Please try again later or email us directly at p0844700@gmail.com.';
+          };
+          box.style.display = 'none';
+          if (btn) btn.disabled = true;
+          const data = { _subject: subject, _template: 'table', _captcha: 'false' };
+          new FormData(f).forEach((v, k) => { data[k] = v; });
+          if (data._honey) { if (btn) btn.disabled = false; return; }
+          delete data._next;
+          if (data['Email']) data._replyto = data['Email'];
+          fetch('https://formsubmit.co/ajax/p0844700@gmail.com', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(data)
+          }).then(r => r.json().then(j => {
+            if (!r.ok || String(j.success) === 'false') throw new Error(j.message || 'failed');
+            f.reset();
+            showStatus(true);
+          })).catch(() => showStatus(false))
+            .finally(() => { if (btn) btn.disabled = false; });
+        });
+      }
+      sendForm('applyForm', 'New courier application — TRS GmbH');
+      sendForm('contactForm', 'Website enquiry — TRS GmbH');
+    </script>
+    <script>
+      function googleTranslateElementInit() {
+        new google.translate.TranslateElement({
+          pageLanguage: 'en',
+          layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+        }, 'google_translate_element');
+      }
+    </script>
+    <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+  </body>
+</html>
